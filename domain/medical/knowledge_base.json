@@ -1,0 +1,270 @@
+{
+  "name": "medical_diagnosis_demo",
+  "facts": {},
+  "goals": [
+    {"attribute": "diagnosis", "value": "gripe", "source": "goal"},
+    {"attribute": "diagnosis", "value": "resfriado", "source": "goal"},
+    {"attribute": "diagnosis", "value": "amigdalite", "source": "goal"},
+    {"attribute": "diagnosis", "value": "sinusite", "source": "goal"},
+    {"attribute": "diagnosis", "value": "dengue", "source": "goal"},
+    {"attribute": "diagnosis", "value": "covid", "source": "goal"}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "description": "Suspeita de gripe",
+      "when": [
+        {"attribute": "febre", "value": "alta", "operator": "=="},
+        {"attribute": "tosse", "value": "sim", "operator": "=="},
+        {"attribute": "dor_corpo", "value": "sim", "operator": "=="},
+        {"attribute": "coriza", "value": "nao", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "gripe", "source": "rule", "rule_id": "R1"}
+      ]
+    },
+    {
+      "id": "R2",
+      "description": "Suspeita de resfriado",
+      "when": [
+        {"attribute": "espirro", "value": "sim", "operator": "=="},
+        {"attribute": "coriza", "value": "sim", "operator": "=="},
+        {"attribute": "febre", "value": "nao", "operator": "=="},
+        {"attribute": "tosse", "value": "leve", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "resfriado", "source": "rule", "rule_id": "R2"}
+      ]
+    },
+    {
+      "id": "R3",
+      "description": "Suspeita de amigdalite",
+      "when": [
+        {"attribute": "dor_garganta", "value": "forte", "operator": "=="},
+        {"attribute": "amigdala_inchada", "value": "sim", "operator": "=="},
+        {"attribute": "pus_na_garganta", "value": "sim", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "amigdalite", "source": "rule", "rule_id": "R3"}
+      ]
+    },
+    {
+      "id": "R4",
+      "description": "Suspeita de sinusite",
+      "when": [
+        {"attribute": "dor_face", "value": "sim", "operator": "=="},
+        {"attribute": "secrecao_nasal", "value": "amarela", "operator": "=="},
+        {"attribute": "pressao_facial", "value": "sim", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "sinusite", "source": "rule", "rule_id": "R4"}
+      ]
+    },
+    {
+      "id": "R5",
+      "description": "Suspeita de dengue",
+      "when": [
+        {"attribute": "febre", "value": "alta", "operator": "=="},
+        {"attribute": "dor_muscular", "value": "sim", "operator": "=="},
+        {"attribute": "dor_olhos", "value": "sim", "operator": "=="},
+        {"attribute": "rash", "value": "sim", "operator": "=="},
+        {"attribute": "mosquito_exposicao", "value": "sim", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "dengue", "source": "rule", "rule_id": "R5"}
+      ]
+    },
+    {
+      "id": "R6",
+      "description": "Suspeita de covid",
+      "when": [
+        {"attribute": "febre", "value": "alta", "operator": "=="},
+        {"attribute": "tosse", "value": "sim", "operator": "=="},
+        {"attribute": "falta_de_ar", "value": "sim", "operator": "=="},
+        {"attribute": "perda_olfato", "value": "sim", "operator": "=="},
+        {"attribute": "contato_infectado", "value": "sim", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "covid", "source": "rule", "rule_id": "R6"}
+      ]
+    },
+    {
+      "id": "R7",
+      "description": "Conduta para gripe",
+      "when": [
+        {"attribute": "diagnosis", "value": "gripe", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "repouso", "source": "rule", "rule_id": "R7"}
+      ]
+    },
+    {
+      "id": "R8",
+      "description": "Hidratação para gripe",
+      "when": [
+        {"attribute": "diagnosis", "value": "gripe", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "hidratar", "source": "rule", "rule_id": "R8"}
+      ]
+    },
+    {
+      "id": "R9",
+      "description": "Conduta para resfriado",
+      "when": [
+        {"attribute": "diagnosis", "value": "resfriado", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "descanso", "source": "rule", "rule_id": "R9"}
+      ]
+    },
+    {
+      "id": "R10",
+      "description": "Lavagem nasal para resfriado",
+      "when": [
+        {"attribute": "diagnosis", "value": "resfriado", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "lavagem_nasal", "source": "rule", "rule_id": "R10"}
+      ]
+    },
+    {
+      "id": "R11",
+      "description": "Conduta para amigdalite",
+      "when": [
+        {"attribute": "diagnosis", "value": "amigdalite", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "avaliar_antibiotico", "source": "rule", "rule_id": "R11"}
+      ]
+    },
+    {
+      "id": "R12",
+      "description": "Encaminhamento para amigdalite",
+      "when": [
+        {"attribute": "diagnosis", "value": "amigdalite", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "procurar_otorrino", "source": "rule", "rule_id": "R12"}
+      ]
+    },
+    {
+      "id": "R13",
+      "description": "Conduta para sinusite",
+      "when": [
+        {"attribute": "diagnosis", "value": "sinusite", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "analgesico", "source": "rule", "rule_id": "R13"}
+      ]
+    },
+    {
+      "id": "R14",
+      "description": "Lavagem nasal para sinusite",
+      "when": [
+        {"attribute": "diagnosis", "value": "sinusite", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "treatment", "value": "lavagem_nasal", "source": "rule", "rule_id": "R14"}
+      ]
+    },
+    {
+      "id": "R15",
+      "description": "Conduta para dengue",
+      "when": [
+        {"attribute": "diagnosis", "value": "dengue", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "hidratar_intensamente", "source": "rule", "rule_id": "R15"}
+      ]
+    },
+    {
+      "id": "R16",
+      "description": "Encaminhamento para dengue",
+      "when": [
+        {"attribute": "diagnosis", "value": "dengue", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "procurar_atendimento", "source": "rule", "rule_id": "R16"}
+      ]
+    },
+    {
+      "id": "R17",
+      "description": "Conduta para covid",
+      "when": [
+        {"attribute": "diagnosis", "value": "covid", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "isolamento", "source": "rule", "rule_id": "R17"}
+      ]
+    },
+    {
+      "id": "R18",
+      "description": "Testagem para covid",
+      "when": [
+        {"attribute": "diagnosis", "value": "covid", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "realizar_teste", "source": "rule", "rule_id": "R18"}
+      ]
+    },
+    {
+      "id": "R19",
+      "description": "Sinal de alerta para doença viral",
+      "when": [
+        {"attribute": "febre", "value": "alta", "operator": "=="},
+        {"attribute": "fadiga", "value": "sim", "operator": "=="},
+        {"attribute": "duracao_dias", "value": "mais_de_5", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "severity", "value": "moderada", "source": "rule", "rule_id": "R19"}
+      ]
+    },
+    {
+      "id": "R20",
+      "description": "Recomendacao adicional para dengue com manchas",
+      "when": [
+        {"attribute": "diagnosis", "value": "dengue", "operator": "=="},
+        {"attribute": "mancha_vermelha", "value": "sim", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "monitorar_sangramento", "source": "rule", "rule_id": "R20"}
+      ]
+    }
+  ],
+  "metadata": {
+    "domain": "diagnostico_medico",
+    "possible_facts": [
+      {"attribute": "febre", "values": ["nao", "baixa", "alta"]},
+      {"attribute": "tosse", "values": ["nao", "leve", "sim"]},
+      {"attribute": "dor_corpo", "values": ["nao", "sim"]},
+      {"attribute": "coriza", "values": ["nao", "sim"]},
+      {"attribute": "espirro", "values": ["nao", "sim"]},
+      {"attribute": "dor_garganta", "values": ["nao", "leve", "forte"]},
+      {"attribute": "amigdala_inchada", "values": ["nao", "sim"]},
+      {"attribute": "pus_na_garganta", "values": ["nao", "sim"]},
+      {"attribute": "dor_face", "values": ["nao", "sim"]},
+      {"attribute": "secrecao_nasal", "values": ["clara", "amarela", "nao"]},
+      {"attribute": "rash", "values": ["nao", "sim"]},
+      {"attribute": "mosquito_exposicao", "values": ["nao", "sim"]},
+      {"attribute": "dor_muscular", "values": ["nao", "sim"]},
+      {"attribute": "dor_olhos", "values": ["nao", "sim"]},
+      {"attribute": "contato_infectado", "values": ["nao", "sim"]},
+      {"attribute": "falta_de_ar", "values": ["nao", "sim"]},
+      {"attribute": "perda_olfato", "values": ["nao", "sim"]},
+      {"attribute": "perda_paladar", "values": ["nao", "sim"]},
+      {"attribute": "dor_cabeca", "values": ["nao", "sim"]},
+      {"attribute": "nausea", "values": ["nao", "sim"]},
+      {"attribute": "vomito", "values": ["nao", "sim"]},
+      {"attribute": "mancha_vermelha", "values": ["nao", "sim"]},
+      {"attribute": "coceira", "values": ["nao", "sim"]},
+      {"attribute": "fadiga", "values": ["nao", "sim"]},
+      {"attribute": "duracao_dias", "values": ["menos_de_3", "entre_3_e_5", "mais_de_5"]},
+      {"attribute": "temperatura", "values": ["normal", "elevada", "alta"]},
+      {"attribute": "linfonodo_inchado", "values": ["nao", "sim"]},
+      {"attribute": "apetite_reduzido", "values": ["nao", "sim"]},
+      {"attribute": "pressao_facial", "values": ["nao", "sim"]},
+      {"attribute": "sensibilidade_luz", "values": ["nao", "sim"]}
+    ]
+  }
+}

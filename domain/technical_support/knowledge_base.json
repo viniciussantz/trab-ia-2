@@ -1,0 +1,193 @@
+{
+  "name": "technical_support_demo",
+  "facts": {},
+  "goals": [
+    {"attribute": "diagnosis", "value": "sem_internet", "source": "goal"},
+    {"attribute": "diagnosis", "value": "wifi_fraco", "source": "goal"},
+    {"attribute": "diagnosis", "value": "disco_cheio", "source": "goal"},
+    {"attribute": "diagnosis", "value": "sistema_lento", "source": "goal"},
+    {"attribute": "diagnosis", "value": "impressora_offline", "source": "goal"}
+  ],
+  "rules": [
+    {
+      "id": "T1",
+      "description": "Sem internet por cabo desconectado",
+      "when": [
+        {"attribute": "rede", "value": "cabo_desconectado", "operator": "=="},
+        {"attribute": "link", "value": "off", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "sem_internet", "source": "rule", "rule_id": "T1"}
+      ]
+    },
+    {
+      "id": "T2",
+      "description": "Sem internet por modem indisponivel",
+      "when": [
+        {"attribute": "modem", "value": "sem_luz", "operator": "=="},
+        {"attribute": "energia", "value": "ok", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "sem_internet", "source": "rule", "rule_id": "T2"}
+      ]
+    },
+    {
+      "id": "T3",
+      "description": "Wi-Fi fraco por distancia",
+      "when": [
+        {"attribute": "wifi", "value": "fraco", "operator": "=="},
+        {"attribute": "distancia_roteador", "value": "alta", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "wifi_fraco", "source": "rule", "rule_id": "T3"}
+      ]
+    },
+    {
+      "id": "T4",
+      "description": "Wi-Fi fraco por interferencia",
+      "when": [
+        {"attribute": "wifi", "value": "fraco", "operator": "=="},
+        {"attribute": "interferencia", "value": "sim", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "wifi_fraco", "source": "rule", "rule_id": "T4"}
+      ]
+    },
+    {
+      "id": "T5",
+      "description": "Disco cheio em armazenamento local",
+      "when": [
+        {"attribute": "espaco_disco", "value": "baixo", "operator": "=="},
+        {"attribute": "arquivos_temporarios", "value": "muitos", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "disco_cheio", "source": "rule", "rule_id": "T5"}
+      ]
+    },
+    {
+      "id": "T6",
+      "description": "Sistema lento por memoria insuficiente",
+      "when": [
+        {"attribute": "memoria", "value": "alta_uso", "operator": "=="},
+        {"attribute": "cpu", "value": "moderado", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "sistema_lento", "source": "rule", "rule_id": "T6"}
+      ]
+    },
+    {
+      "id": "T7",
+      "description": "Sistema lento por malware",
+      "when": [
+        {"attribute": "antivirus", "value": "desatualizado", "operator": "=="},
+        {"attribute": "processos", "value": "suspeitos", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "sistema_lento", "source": "rule", "rule_id": "T7"}
+      ]
+    },
+    {
+      "id": "T8",
+      "description": "Impressora offline sem spooler",
+      "when": [
+        {"attribute": "impressora", "value": "offline", "operator": "=="},
+        {"attribute": "spooler", "value": "parado", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "impressora_offline", "source": "rule", "rule_id": "T8"}
+      ]
+    },
+    {
+      "id": "T9",
+      "description": "Impressora offline sem cabo USB",
+      "when": [
+        {"attribute": "impressora", "value": "offline", "operator": "=="},
+        {"attribute": "usb", "value": "desconectado", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "diagnosis", "value": "impressora_offline", "source": "rule", "rule_id": "T9"}
+      ]
+    },
+    {
+      "id": "T10",
+      "description": "Recomendacao sem internet",
+      "when": [
+        {"attribute": "diagnosis", "value": "sem_internet", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "verificar_cabos", "source": "rule", "rule_id": "T10"}
+      ]
+    },
+    {
+      "id": "T11",
+      "description": "Recomendacao wifi fraco",
+      "when": [
+        {"attribute": "diagnosis", "value": "wifi_fraco", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "aproximar_roteador", "source": "rule", "rule_id": "T11"}
+      ]
+    },
+    {
+      "id": "T12",
+      "description": "Recomendacao disco cheio",
+      "when": [
+        {"attribute": "diagnosis", "value": "disco_cheio", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "liberar_espaco", "source": "rule", "rule_id": "T12"}
+      ]
+    },
+    {
+      "id": "T13",
+      "description": "Recomendacao sistema lento",
+      "when": [
+        {"attribute": "diagnosis", "value": "sistema_lento", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "reiniciar_sistema", "source": "rule", "rule_id": "T13"}
+      ]
+    },
+    {
+      "id": "T14",
+      "description": "Recomendacao impressora offline",
+      "when": [
+        {"attribute": "diagnosis", "value": "impressora_offline", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "reiniciar_spooler", "source": "rule", "rule_id": "T14"}
+      ]
+    },
+    {
+      "id": "T15",
+      "description": "Recomendacao impressora offline 2",
+      "when": [
+        {"attribute": "diagnosis", "value": "impressora_offline", "operator": "=="}
+      ],
+      "then": [
+        {"attribute": "recommendation", "value": "verificar_usb", "source": "rule", "rule_id": "T15"}
+      ]
+    }
+  ],
+  "metadata": {
+    "domain": "suporte_tecnico",
+    "possible_facts": [
+      {"attribute": "rede", "values": ["cabo_desconectado", "normal"]},
+      {"attribute": "link", "values": ["on", "off"]},
+      {"attribute": "modem", "values": ["ok", "sem_luz"]},
+      {"attribute": "energia", "values": ["ok", "falha"]},
+      {"attribute": "wifi", "values": ["normal", "fraco"]},
+      {"attribute": "distancia_roteador", "values": ["baixa", "alta"]},
+      {"attribute": "interferencia", "values": ["nao", "sim"]},
+      {"attribute": "espaco_disco", "values": ["medio", "baixo"]},
+      {"attribute": "arquivos_temporarios", "values": ["poucos", "muitos"]},
+      {"attribute": "memoria", "values": ["normal", "alta_uso"]},
+      {"attribute": "cpu", "values": ["normal", "moderado"]},
+      {"attribute": "antivirus", "values": ["atualizado", "desatualizado"]},
+      {"attribute": "processos", "values": ["normais", "suspeitos"]},
+      {"attribute": "impressora", "values": ["online", "offline"]},
+      {"attribute": "spooler", "values": ["rodando", "parado"]},
+      {"attribute": "usb", "values": ["conectado", "desconectado"]}
+    ]
+  }
+}
